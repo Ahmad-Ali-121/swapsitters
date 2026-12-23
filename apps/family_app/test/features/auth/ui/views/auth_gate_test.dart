@@ -1,0 +1,31 @@
+import 'package:family_app/features/auth/ui/views/auth_gate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets('sign in shows home, sign out shows login', (tester) async {
+    // SET UP: show the app
+    await tester.pumpWidget(
+      const ProviderScope(child: MaterialApp(home: AuthGate())),
+    );
+
+    expect(find.text('Sign in'), findsOneWidget);
+
+    // DO: type and tap, like a user
+    await tester.enterText(find.byType(TextFormField).at(0), 'ali@test.com');
+    await tester.enterText(find.byType(TextFormField).at(1), 'test1234');
+    await tester.tap(find.text('Sign in'));
+    await tester.pump(const Duration(seconds: 1)); // let the fake's 1 second pass
+    await tester.pump();                            // redraw
+
+    // CHECK: we're on the home screen
+    expect(find.text('Welcome, Test User'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Sign out'));
+    await tester.pump(const Duration(milliseconds: 300)); // let the fake's 1 second pass
+    await tester.pump();                            // redraw
+    expect(find.text('Sign in'), findsOneWidget);
+
+  });
+}

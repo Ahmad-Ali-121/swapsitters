@@ -1,3 +1,4 @@
+import 'package:family_app/features/auth/ui/views/auth_gate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,9 +16,7 @@ class SwapsittersApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
       ),
-      home: const Scaffold(
-        body: Center(child: Text('Swapsitters')),
-      ),
+      home: const AuthGate(),
     );
   }
 }

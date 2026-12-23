@@ -1,0 +1,54 @@
+import 'package:family_app/features/auth/domain/models/auth_failure.dart';
+import 'package:family_app/features/auth/ui/view_models/login_view_model.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group('LoginViewModel', () {
+    test('starts with nobody signed in', () {
+      final container = ProviderContainer.test();
+
+      final state = container.read(loginViewModelProvider);
+
+      expect(state.value, null);
+    });
+
+    test('signing in with the right password stores the user', () async {
+      final container = ProviderContainer.test();
+
+      await container
+          .read(loginViewModelProvider.notifier)
+          .signIn(email: 'ali@test.com', password: 'test1234');
+
+      final state = container.read(loginViewModelProvider);
+      expect(state.value?.email, 'ali@test.com');
+    });
+
+    test('signing in with a wrong password gives an error state.', () async {
+      final container = ProviderContainer.test();
+
+      await container
+          .read(loginViewModelProvider.notifier)
+          .signIn(email: 'ali@test.com', password: 'wrong');
+
+      final state = container.read(loginViewModelProvider);
+      expect(state.hasError, true);
+      expect(state.error, isA<AuthFailure>());
+    });
+
+    test('signing out after signing in leaves nobody signed in.', () async {
+      final container = ProviderContainer.test();
+
+      await container
+          .read(loginViewModelProvider.notifier)
+          .signIn(email: 'ali@test.com', password: 'test1234');
+
+      await container
+          .read(loginViewModelProvider.notifier)
+          .signOut();
+
+      final state = container.read(loginViewModelProvider);
+      expect(state.value, null);
+    });
+  });
+}
