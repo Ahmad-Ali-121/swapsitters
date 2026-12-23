@@ -1,7 +1,8 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  runApp(const SwapsittersApp());
+  runApp(const ProviderScope(child: SwapsittersApp()));
 }
 
 class SwapsittersApp extends StatelessWidget {
