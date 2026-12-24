@@ -1,3 +1,5 @@
+import 'package:family_app/features/auth/data/repositories/auth_repository_provider.dart';
+import 'package:family_app/features/auth/data/repositories/fake_auth_repository.dart';
 import 'package:family_app/features/auth/domain/models/auth_failure.dart';
 import 'package:family_app/features/auth/ui/view_models/login_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,7 +8,11 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('LoginViewModel', () {
     test('starts with nobody signed in', () {
-      final container = ProviderContainer.test();
+      final container = ProviderContainer.test(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        ],
+      );
 
       final state = container.read(loginViewModelProvider);
 
@@ -14,7 +20,11 @@ void main() {
     });
 
     test('signing in with the right password stores the user', () async {
-      final container = ProviderContainer.test();
+      final container = ProviderContainer.test(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        ],
+      );
 
       await container
           .read(loginViewModelProvider.notifier)
@@ -25,7 +35,11 @@ void main() {
     });
 
     test('signing in with a wrong password gives an error state.', () async {
-      final container = ProviderContainer.test();
+      final container = ProviderContainer.test(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        ],
+      );
 
       await container
           .read(loginViewModelProvider.notifier)
@@ -37,7 +51,11 @@ void main() {
     });
 
     test('signing out after signing in leaves nobody signed in.', () async {
-      final container = ProviderContainer.test();
+      final container = ProviderContainer.test(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        ],
+      );
 
       await container
           .read(loginViewModelProvider.notifier)

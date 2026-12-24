@@ -8,3 +8,7 @@
 Thumbs.db
 .idea/
 *.iml
+
+# Per-environment settings (project URL and keys). Only the example is committed.
+**/env/*.json
+!**/env/*.example.json

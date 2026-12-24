@@ -8,6 +8,4 @@ class AppUser {
     required this.name,
     required this.email,
   });
-
-
 }

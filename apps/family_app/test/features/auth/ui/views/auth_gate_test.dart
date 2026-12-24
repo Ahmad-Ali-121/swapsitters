@@ -1,3 +1,5 @@
+import 'package:family_app/features/auth/data/repositories/auth_repository_provider.dart';
+import 'package:family_app/features/auth/data/repositories/fake_auth_repository.dart';
 import 'package:family_app/features/auth/ui/views/auth_gate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,7 +9,11 @@ void main() {
   testWidgets('sign in shows home, sign out shows login', (tester) async {
     // SET UP: show the app
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: AuthGate())),
+      ProviderScope(
+          overrides: [
+            authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+          ],
+          child: const MaterialApp(home: AuthGate())),
     );
 
     expect(find.text('Sign in'), findsOneWidget);
