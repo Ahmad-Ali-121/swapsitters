@@ -84,5 +84,102 @@ void main() {
       expect(state.value?.name, "Test User");
       expect(state.value?.email, "ali@test.com");
     });
+
+    test('signing up stores the new user', () async {
+      // SET UP: a storeroom that uses the fake repository
+      final container = ProviderContainer.test(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        ],
+      );
+
+      // DO: sign up, and wait until it finishes
+      await container
+          .read(loginViewModelProvider.notifier)
+          .signUp(name: 'Sara Khan', email: 'sara@test.com', password: 'test1234');
+
+      // CHECK: the user is stored, with the name we sent
+      final state = container.read(loginViewModelProvider);
+      expect(state.value?.name, 'Sara Khan');
+      expect(state.value?.email, 'sara@test.com');
+    });
+
+    test('signing up with a taken email gives an error state', () async {
+      // SET UP
+      final container = ProviderContainer.test(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        ],
+      );
+
+      // DO: the fake says this email already has an account
+      await container
+          .read(loginViewModelProvider.notifier)
+          .signUp(name: 'Sara Khan', email: 'taken@test.com', password: 'test1234');
+
+      // CHECK: an error, of OUR type, and nobody signed in
+      final state = container.read(loginViewModelProvider);
+      expect(state.hasError, true);
+      expect(state.error, isA<AuthFailure>());
+      expect(state.value, null);
+    });
+
+    test('signing up stores the new user', () async {
+      // SET UP: a storeroom that uses the fake repository
+      final container = ProviderContainer.test(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        ],
+      );
+
+      // DO: sign up, and wait until it finishes
+      await container
+          .read(loginViewModelProvider.notifier)
+          .signUp(name: 'Sara Khan', email: 'sara@test.com', password: 'test1234');
+
+      // CHECK: the user is stored, with the name we sent
+      final state = container.read(loginViewModelProvider);
+      expect(state.value?.name, 'Sara Khan');
+      expect(state.value?.email, 'sara@test.com');
+    });
+
+    test('signing up stores the new user', () async {
+      // SET UP: a storeroom that uses the fake repository
+      final container = ProviderContainer.test(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        ],
+      );
+
+      // DO: sign up, and wait until it finishes
+      await container
+          .read(loginViewModelProvider.notifier)
+          .signUp(name: 'Sara Khan', email: 'sara@test.com', password: 'test1234');
+
+      // CHECK: the user is stored, with the name we sent
+      final state = container.read(loginViewModelProvider);
+      expect(state.value?.name, 'Sara Khan');
+      expect(state.value?.email, 'sara@test.com');
+    });
+
+    test('signing up with a taken email gives an error state', () async {
+      // SET UP
+      final container = ProviderContainer.test(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        ],
+      );
+
+      // DO: the fake says this email already has an account
+      await container
+          .read(loginViewModelProvider.notifier)
+          .signUp(name: 'Sara Khan', email: 'taken@test.com', password: 'test1234');
+
+      // CHECK: an error, of OUR type, and nobody signed in
+      final state = container.read(loginViewModelProvider);
+      expect(state.hasError, true);
+      expect(state.error, isA<AuthFailure>());
+      expect(state.value, null);
+    });
   });
 }

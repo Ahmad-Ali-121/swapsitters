@@ -8,7 +8,7 @@ class SupabaseAuthRepository implements AuthRepository {
   const SupabaseAuthRepository(this._client);
 
   @override
-  AppUser? currentUser(){
+  AppUser? currentUser() {
     final user = _client.auth.currentUser;
     if (user == null) return null;
     return _toAppUser(user);
@@ -18,16 +18,48 @@ class SupabaseAuthRepository implements AuthRepository {
     return AppUser(
       id: user.id,
       email: user.email ?? fallbackEmail,
-      name: user.userMetadata?['name'] ?? 'Friend',
+      name: user.userMetadata?['full_name'] ?? 'Friend',
     );
   }
 
   @override
-  Future<AppUser> signIn({required String email, required String password}) async {
-    try{
-      final response = await _client.auth.signInWithPassword(password: password, email: email);
+  Future<AppUser> signIn({
+    required String email,
+    required String password,
+  }) async
+  {
+    try {
+      final response = await _client.auth.signInWithPassword(
+        password: password,
+        email: email,
+      );
       return _toAppUser(response.user!, fallbackEmail: email);
-    } on AuthException catch(e){
+    } on AuthException catch (e) {
+      throw AuthFailure(e.message);
+    }
+  }
+
+  @override
+  Future<AppUser> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final response = await _client.auth.signUp(
+        email: email,
+        password: password,
+        // Saved on the user in auth.users. The database trigger reads
+        // 'full_name' from here to create the profile row.
+        data: {'full_name': name},
+      );
+
+      // No session means Supabase wants the email confirmed first.
+      if (response.session == null) {
+        throw const AuthFailure('Check your email to confirm your account.');
+      }
+      return _toAppUser(response.user!, fallbackEmail: email);
+    } on AuthException catch (e) {
       throw AuthFailure(e.message);
     }
   }
@@ -36,5 +68,4 @@ class SupabaseAuthRepository implements AuthRepository {
   Future<void> signOut() async {
     await _client.auth.signOut();
   }
-
 }

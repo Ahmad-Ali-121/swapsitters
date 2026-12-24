@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('sign in shows home, sign out shows login', (tester) async {
+  testWidgets('sign in shows home, sign out shows welcome', (tester) async {
     // SET UP: show the app
     await tester.pumpWidget(
       ProviderScope(
@@ -19,6 +19,10 @@ void main() {
           child: const MaterialApp(home: AuthGate())),
     );
 
+    // The first screen is now the welcome screen. Go to the login screen.
+    expect(find.text('Create account'), findsOneWidget);
+    await tester.tap(find.text('I already have an account'));
+    await tester.pumpAndSettle();
     expect(find.text('Sign in'), findsOneWidget);
 
     // DO: type and tap, like a user
@@ -34,7 +38,7 @@ void main() {
     await tester.tap(find.byTooltip('Sign out'));
     await tester.pump(const Duration(milliseconds: 300)); // let the fake's 1 second pass
     await tester.pump();                            // redraw
-    expect(find.text('Sign in'), findsOneWidget);
+    expect(find.text('Create account'), findsOneWidget);
 
   });
 }
