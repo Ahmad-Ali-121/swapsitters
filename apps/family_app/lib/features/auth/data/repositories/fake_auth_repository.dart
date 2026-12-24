@@ -3,6 +3,13 @@ import 'package:family_app/features/auth/domain/models/auth_failure.dart';
 import 'package:family_app/features/auth/domain/repositories/auth_repository.dart';
 
 class FakeAuthRepository implements AuthRepository{
+  final AppUser? startUser;
+  FakeAuthRepository({this.startUser});
+
+  @override
+  AppUser? currentUser(){
+    return startUser;
+  }
 
   @override
   Future<AppUser> signIn({required String email, required String password}) async{

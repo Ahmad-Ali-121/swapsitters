@@ -8,15 +8,25 @@ class SupabaseAuthRepository implements AuthRepository {
   const SupabaseAuthRepository(this._client);
 
   @override
+  AppUser? currentUser(){
+    final user = _client.auth.currentUser;
+    if (user == null) return null;
+    return _toAppUser(user);
+  }
+
+  AppUser _toAppUser(User user, {String fallbackEmail = ''}) {
+    return AppUser(
+      id: user.id,
+      email: user.email ?? fallbackEmail,
+      name: user.userMetadata?['name'] ?? 'Friend',
+    );
+  }
+
+  @override
   Future<AppUser> signIn({required String email, required String password}) async {
     try{
       final response = await _client.auth.signInWithPassword(password: password, email: email);
-      final user = response.user!;
-      return AppUser(
-        id: user.id,
-        email: user.email ?? email,
-        name: user.userMetadata?['name'] ?? 'Friend',
-      );
+      return _toAppUser(response.user!, fallbackEmail: email);
     } on AuthException catch(e){
       throw AuthFailure(e.message);
     }

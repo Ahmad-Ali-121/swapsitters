@@ -8,7 +8,8 @@ class LoginViewModel extends AsyncNotifier<AppUser?> {
 
   @override
   AppUser? build(){
-    return null;
+    final repository = ref.read(authRepositoryProvider);
+    return repository.currentUser();
   }
 
   Future<void> signIn({required String email, required String password}) async{

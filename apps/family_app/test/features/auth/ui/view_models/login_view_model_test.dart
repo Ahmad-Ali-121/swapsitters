@@ -1,5 +1,6 @@
 import 'package:family_app/features/auth/data/repositories/auth_repository_provider.dart';
 import 'package:family_app/features/auth/data/repositories/fake_auth_repository.dart';
+import 'package:family_app/features/auth/domain/models/app_user.dart';
 import 'package:family_app/features/auth/domain/models/auth_failure.dart';
 import 'package:family_app/features/auth/ui/view_models/login_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -67,6 +68,21 @@ void main() {
 
       final state = container.read(loginViewModelProvider);
       expect(state.value, null);
+    });
+
+    test('starts signed in when a session already exists', () {
+      final container = ProviderContainer.test(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository(startUser: AppUser(id: "u1", name: "Test User", email: "ali@test.com"))),
+        ],
+      );
+
+      final state = container.read(loginViewModelProvider);
+
+      expect(state.value, isNotNull);
+      expect(state.value?.id, "u1");
+      expect(state.value?.name, "Test User");
+      expect(state.value?.email, "ali@test.com");
     });
   });
 }
