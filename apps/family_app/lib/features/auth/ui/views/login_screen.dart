@@ -2,6 +2,8 @@ import 'package:family_app/features/auth/ui/view_models/login_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/design_system/design_system.dart';
+
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -61,62 +63,49 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       }
     });
 
-    return Scaffold(
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 400),
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    'Swapsitters',
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
-                  const SizedBox(height: 32),
-                  TextFormField(
-                    controller: _emailController,
-                    decoration: const InputDecoration(labelText: 'Email'),
-                    keyboardType: TextInputType.emailAddress,
-                    validator: _validateEmail,
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _passwordController,
-                    decoration: const InputDecoration(labelText: 'Password'),
-                    obscureText: true,
-                    validator: _validatePassword,
-                  ),
-                  const SizedBox(height: 24),
-                  if ( loginState.hasError && !isLoading )...[
-                    Text(
-                      loginState.error.toString(),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Theme.of(context).colorScheme.error),
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                  FilledButton(
-                    onPressed: isLoading ? null : _submit,
-                    child: isLoading
-                        ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                        : const Text('Sign in'),
-                  ),
-                ],
+    return SsFormPage(
+      title: "Sign in",
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Welcome back!',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
-            ),
+              const SizedBox(height: SsSpacing.s32),
+              SsTextField(
+                label: 'Email',
+                hint: "you@example.com",
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                validator: _validateEmail,
+              ),
+              const SizedBox(height: SsSpacing.s16),
+              SsTextField(
+                label: 'Password',
+                hint: 'At least 8 characters',
+                controller: _passwordController,
+                isPassword: true,
+                textInputAction: TextInputAction.done,
+                validator: _validatePassword,
+              ),
+              const SizedBox(height: SsSpacing.s24),
+              if ( loginState.hasError && !isLoading )...[
+                SsErrorBanner(message: loginState.error.toString(),),
+                const SizedBox(height: SsSpacing.s16),
+              ],
+              SsButton(
+                  label: 'Sign in',
+                  isLoading: isLoading,
+                  onPressed: _submit)
+            ],
           ),
         ),
-      ),
     );
   }
 }

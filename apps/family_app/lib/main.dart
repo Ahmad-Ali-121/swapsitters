@@ -1,4 +1,5 @@
 import 'package:family_app/core/config/env.dart';
+import 'package:family_app/core/design_system/design_system.dart';
 import 'package:family_app/features/auth/ui/views/auth_gate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,9 +23,11 @@ class SwapsittersApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Swapsitters',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-      ),
+      theme: SsTheme.light(),
+      darkTheme: SsTheme.dark(),
+      // Follows the phone's light or dark setting.
+      themeMode: ThemeMode.system,
+      debugShowCheckedModeBanner: false,
       home: const AuthGate(),
     );
   }

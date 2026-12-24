@@ -10,7 +10,7 @@ class AuthGate extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(loginViewModelProvider).value;
     if (user != null) {
-      return HomeScreen(user: user);
+      return const HomeScreen();
     } else {
       return const WelcomeScreen();
     }

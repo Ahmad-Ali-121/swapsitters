@@ -1,3 +1,4 @@
+import 'package:family_app/core/design_system/design_system.dart';
 import 'package:family_app/features/auth/ui/view_models/login_view_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -77,75 +78,74 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     final state = ref.watch(loginViewModelProvider);
     final isLoading = state.isLoading;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Create account')),
-      body: Center(
-        child: SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    TextFormField(
-                      controller: _nameController,
-                      decoration: const InputDecoration(labelText: 'Full name'),
-                      textCapitalization: TextCapitalization.words,
-                      validator: _validateName,
-                    ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      controller: _emailController,
-                      decoration: const InputDecoration(labelText: 'Email'),
-                      keyboardType: TextInputType.emailAddress,
-                      validator: _validateEmail,
-                    ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      controller: _passwordController,
-                      decoration: const InputDecoration(labelText: 'Password'),
-                      obscureText: true,
-                      validator: _validatePassword,
-                    ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      controller: _confirmController,
-                      decoration: const InputDecoration(
-                        labelText: 'Confirm password',
-                      ),
-                      obscureText: true,
-                      validator: _validateConfirm,
-                    ),
-                    const SizedBox(height: 24),
-                    if (state.hasError && !isLoading) ...[
-                      Text(
-                        state.error.toString(),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                    ],
-                    FilledButton(
-                      onPressed: isLoading ? null : _submit,
-                      child: isLoading
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Text('Create account'),
-                    ),
-                  ],
-                ),
-              ),
+    return SsFormPage(
+      title: 'Create account',
+      child: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Join your neighbourhood',
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
-          ),
+            const SizedBox(height: SsSpacing.s8),
+            Text(
+              'It takes a minute. You add your family details after this.',
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyLarge
+                  ?.copyWith(color: context.colors.muted),
+            ),
+            const SizedBox(height: SsSpacing.s32),
+            SsTextField(
+              label: 'Full name',
+              hint: 'Sara Khan',
+              controller: _nameController,
+              textCapitalization: TextCapitalization.words,
+              textInputAction: TextInputAction.next,
+              validator: _validateName,
+            ),
+            const SizedBox(height: SsSpacing.s16),
+            SsTextField(
+              label: 'Email',
+              hint: 'you@example.com',
+              controller: _emailController,
+              keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.next,
+              validator: _validateEmail,
+            ),
+            const SizedBox(height: SsSpacing.s16),
+            SsTextField(
+              label: 'Password',
+              hint: 'At least 8 characters',
+              controller: _passwordController,
+              isPassword: true,
+              textInputAction: TextInputAction.next,
+              validator: _validatePassword,
+            ),
+            const SizedBox(height: SsSpacing.s16),
+            SsTextField(
+              label: 'Confirm password',
+              hint: 'Type your password again',
+              controller: _confirmController,
+              isPassword: true,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _submit(),
+              validator: _validateConfirm,
+            ),
+            const SizedBox(height: SsSpacing.s24),
+            if (state.hasError && !isLoading) ...[
+              SsErrorBanner(message: state.error.toString(),),
+              const SizedBox(height: SsSpacing.s16),
+            ],
+            SsButton(
+              label: 'Create account',
+              isLoading: isLoading,
+              onPressed: _submit,
+            ),
+          ],
         ),
       ),
     );
