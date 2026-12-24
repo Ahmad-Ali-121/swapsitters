@@ -1,6 +1,8 @@
 import 'package:family_app/features/auth/data/repositories/auth_repository_provider.dart';
 import 'package:family_app/features/auth/data/repositories/fake_auth_repository.dart';
 import 'package:family_app/features/auth/ui/views/auth_gate.dart';
+import 'package:family_app/features/profile/data/repositories/fake_profile_repository.dart';
+import 'package:family_app/features/profile/data/repositories/profile_repository_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +14,7 @@ void main() {
       ProviderScope(
           overrides: [
             authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+            profileRepositoryProvider.overrideWithValue(FakeProfileRepository()),
           ],
           child: const MaterialApp(home: AuthGate())),
     );
@@ -26,7 +29,7 @@ void main() {
     await tester.pump();                            // redraw
 
     // CHECK: we're on the home screen
-    expect(find.text('Welcome, Test User'), findsOneWidget);
+    expect(find.text('Welcome, Test Parent'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Sign out'));
     await tester.pump(const Duration(milliseconds: 300)); // let the fake's 1 second pass
