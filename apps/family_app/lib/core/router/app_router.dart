@@ -1,4 +1,7 @@
 import 'package:family_app/features/auth/ui/view_models/login_view_model.dart';
+import 'package:family_app/features/auth/ui/views/login_screen.dart';
+import 'package:family_app/features/auth/ui/views/sign_up_screen.dart';
+import 'package:family_app/features/auth/ui/views/welcome_screen.dart';
 import 'package:family_app/features/home/ui/views/home_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,14 +24,22 @@ final routerProvider = Provider<GoRouter>((ref) {
     // Runs before every screen change, and again when the bell rings.
     // Return an address to send the user there. Return null to let them pass.
     redirect: (context, state) {
-      // TODO(ahmad) Task 2: write the guard.
+      final signedIn = ref.read(loginViewModelProvider).value != null;
+      final here = state.matchedLocation;
+      final onAuthPage = here == '/welcome' || here == '/login' || here == '/sign-up';
+
+      if(!signedIn && !onAuthPage) return '/welcome';
+      if(signedIn && onAuthPage) return '/';
+
       return null;
     },
 
     // THE ADDRESS BOOK.
     routes: [
       GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
-      // TODO(ahmad) Task 1: add '/welcome', '/login' and '/sign-up'.
+      GoRoute(path: '/welcome', builder: (context, state) => const WelcomeScreen()),
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      GoRoute(path: '/sign-up', builder: (context, state) => const SignUpScreen()),
     ],
   );
 

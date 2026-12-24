@@ -1,12 +1,8 @@
 import 'package:family_app/core/design_system/design_system.dart';
-import 'package:family_app/features/auth/ui/view_models/login_view_model.dart';
-import 'package:family_app/features/auth/ui/views/login_screen.dart';
-import 'package:family_app/features/auth/ui/views/sign_up_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The first screen for someone who is not signed in:
-/// three slides about the app, then two buttons.
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
 
@@ -49,11 +45,6 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     super.dispose();
   }
 
-  void _open(Widget screen) {
-    // Start the next screen clean: forget an old error from an earlier try.
-    ref.invalidate(loginViewModelProvider);
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -129,13 +120,13 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
           const SizedBox(height: SsSpacing.s40),
           SsButton(
             label: 'Get started',
-            onPressed: () => _open(const SignUpScreen()),
+            onPressed: () => context.push('/sign-up'),
           ),
           const SizedBox(height: SsSpacing.s12),
           SsButton(
             label: 'I have an account',
             variant: SsButtonVariant.secondary,
-            onPressed: () => _open(const LoginScreen()),
+            onPressed: () => context.push('/login'),
           ),
         ],
       ),

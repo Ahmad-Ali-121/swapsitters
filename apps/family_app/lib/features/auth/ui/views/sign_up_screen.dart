@@ -67,13 +67,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // LISTEN: when a user appears, close this screen.
-    // The AuthGate underneath is already showing the home screen.
-    ref.listen(loginViewModelProvider, (previous, next) {
-      if (next.value != null) {
-        Navigator.of(context).popUntil((route) => route.isFirst);
-      }
-    });
 
     final state = ref.watch(loginViewModelProvider);
     final isLoading = state.isLoading;

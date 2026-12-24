@@ -57,12 +57,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final loginState = ref.watch(loginViewModelProvider);
     final isLoading = loginState.isLoading;
 
-    ref.listen(loginViewModelProvider, (previous, next) {
-      if (next.value != null) {
-        Navigator.of(context).popUntil((route) => route.isFirst);
-      }
-    });
-
     return SsFormPage(
       title: "Sign in",
         child: Form(
