@@ -45,7 +45,7 @@ class SsButton extends StatelessWidget {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(SsRadius.input),
     );
-    const textStyle = TextStyle(fontSize: 16, fontWeight: FontWeight.w700);
+    const textStyle = TextStyle(fontSize: 16, fontWeight: FontWeight.w600);
     const minSize = Size.fromHeight(_height);
 
     Widget child(Color spinnerColor) {

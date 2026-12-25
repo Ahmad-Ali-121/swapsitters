@@ -28,6 +28,7 @@ abstract final class SsTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: bodyFont,
       brightness: brightness,
       colorScheme: scheme,
       scaffoldBackgroundColor: c.canvas,
@@ -67,10 +68,22 @@ abstract final class SsTheme {
     );
   }
 
+  /// Font for headings. The files are in assets/fonts, listed in pubspec.yaml.
+  static const headingFont = 'PlusJakartaSans';
+
+  /// Font for body text, labels and buttons.
+  static const bodyFont = 'Inter';
+
   /// Sizes and weights from the design spec (size / line height).
   static TextTheme _textTheme(SsColors c) {
-    TextStyle style(double size, double lineHeight, FontWeight weight) {
+    TextStyle style(
+      double size,
+      double lineHeight,
+      FontWeight weight, {
+      String family = bodyFont,
+    }) {
       return TextStyle(
+        fontFamily: family,
         fontSize: size,
         height: lineHeight / size,
         fontWeight: weight,
@@ -79,10 +92,10 @@ abstract final class SsTheme {
     }
 
     return TextTheme(
-      headlineLarge: style(32, 40, FontWeight.w700), // Display
-      headlineMedium: style(24, 32, FontWeight.w700), // Title L
-      titleLarge: style(20, 28, FontWeight.w600), // Title M
-      titleMedium: style(17, 24, FontWeight.w600), // Title S
+      headlineLarge: style(32, 40, FontWeight.w700, family: headingFont), // Display
+      headlineMedium: style(24, 32, FontWeight.w700, family: headingFont), // Title L
+      titleLarge: style(20, 28, FontWeight.w600, family: headingFont), // Title M
+      titleMedium: style(17, 24, FontWeight.w600, family: headingFont), // Title S
       bodyLarge: style(16, 24, FontWeight.w400), // Body L
       bodyMedium: style(14, 20, FontWeight.w400), // Body M
       labelLarge: style(13, 18, FontWeight.w600), // Label

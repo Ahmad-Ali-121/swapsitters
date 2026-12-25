@@ -1,6 +1,7 @@
 import 'package:family_app/core/design_system/design_system.dart';
 import 'package:family_app/features/auth/data/repositories/auth_repository_provider.dart';
 import 'package:family_app/features/auth/data/repositories/fake_auth_repository.dart';
+import 'package:family_app/features/auth/domain/models/app_user.dart';
 import 'package:family_app/features/profile/data/repositories/fake_profile_repository.dart';
 import 'package:family_app/features/profile/data/repositories/profile_repository_provider.dart';
 import 'package:family_app/main.dart';
@@ -46,5 +47,36 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300)); // the fake takes 300 ms
     await tester.pumpAndSettle();
     expect(find.text('Get started'), findsOneWidget);
+  });
+
+  testWidgets('a signed-in user starts on home', (tester) async {
+    // SET UP: same ProviderScope as the first test, with ONE difference:
+    // the fake auth repository starts with a user already inside.
+    // Look at FakeAuthRepository's constructor for the parameter name,
+    // and at login_view_model_test.dart for how you did this before.
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(
+            FakeAuthRepository(
+              startUser: const AppUser(
+                email: 'ali@test.com',
+                name: "Ali",
+                id: "1",
+              ),
+            ),
+          ),
+          profileRepositoryProvider.overrideWithValue(FakeProfileRepository()),
+        ],
+        child: const SwapsittersApp(),
+      )
+    );
+
+    // DO: nothing to tap. Only wait for the app to settle.
+    await tester.pumpAndSettle();
+
+    // CHECK: the home text is on screen, and 'Get started' is NOT.
+    expect(find.text('Welcome, Test Parent'), findsOneWidget);
+    expect(find.text('Get started'), findsNothing);
   });
 }
