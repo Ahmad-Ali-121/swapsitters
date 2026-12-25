@@ -6,7 +6,27 @@ class LoginViewModel extends AsyncNotifier<AppUser?> {
   @override
   AppUser? build() {
     final repository = ref.read(authRepositoryProvider);
+
+    // Follow sign-ins and sign-outs that happen outside this class:
+    // coming back from Google, or a session that expired.
+    final subscription = repository.authStateChanges().listen((user) {
+      if (user?.id != state.value?.id) {
+        state = AsyncData(user);
+      }
+    });
+    ref.onDispose(subscription.cancel);
+
     return repository.currentUser();
+  }
+
+  Future<void> signInWithGoogle() async {
+    final repository = ref.read(authRepositoryProvider);
+    // 2. try: await the repository's signInWithGoogle().
+    try{
+      await repository.signInWithGoogle();
+    }catch (e, stackTrace){
+      state = AsyncError(e, stackTrace);
+    }
   }
 
   Future<void> signIn({required String email, required String password}) async {

@@ -96,7 +96,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               SsButton(
                   label: 'Sign in',
                   isLoading: isLoading,
-                  onPressed: _submit)
+                  onPressed: _submit),
+              const SizedBox(height: SsSpacing.s12),
+              SsButton(
+                label: 'Continue with Google',
+                variant: SsButtonVariant.secondary,
+                onPressed:() => ref.read(loginViewModelProvider.notifier).signInWithGoogle(),
+              ),
             ],
           ),
         ),
